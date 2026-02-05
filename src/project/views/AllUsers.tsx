@@ -2,15 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { IUsersResponse } from '../IUsersResponse'
 import { ApiFactory } from '../ApiFactory.ts';
 import Title from '../components/Title.tsx';
-import Button from '../components/Button.tsx';
-import SignUp from './SignUp.tsx';
 import { useNavigate } from 'react-router-dom';
 import CardUserData from '../components/CardUserData.tsx';
 import { ApiError } from '../ApiError.ts';
+import DeleteUserModal from '../components/DeleteUserModal.tsx';
 
 export default function AllUsers() {
     const [users, setUsers] = useState<IUsersResponse[]>([]);
-    // const[userId, setUserId] = useState();
+    const[userId, setUserId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     const deleteUser = async (userId: string) => {
@@ -36,7 +35,6 @@ export default function AllUsers() {
     };
 
     useEffect(() => {
-
     fetchUsers();
     }, []);
 
@@ -46,14 +44,34 @@ export default function AllUsers() {
       navigate(`/signup/${userId}`);
     }
 
+    const selectUserToDelete = (userId: string) => {
+      setUserId(userId);
+    }
+
+    const closeDeleteModal = () =>{
+      setUserId(null);
+    }
+
   return (
     <>
         <div className = "container">
           <Title text = {"Get all users"}/>
           <article className = "elements">
             {users.map(user => (
-              <CardUserData user={user} editUser={editUser} deleteUser={deleteUser}/>
+              <CardUserData 
+                user={user} 
+                editUser={editUser} 
+                deleteUser={selectUserToDelete}
+              />
             ))}
+            {userId && (
+              <DeleteUserModal
+                onCancel={closeDeleteModal}
+                userToDelete={userId}
+                onDelete={() => {deleteUser(userId);
+                  closeDeleteModal();
+              }}/>
+            )}
           </article>
         </div>
     </>

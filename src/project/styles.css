@@ -84,3 +84,24 @@ input:focus{
     width: 100%;
     justify-content: center;
 }
+
+/**/
+.modal-container{
+    justify-content: center;
+    max-height: 80vh;
+    overflow-y: auto;
+
+    background: #01275f;
+    padding: 24px;
+    border-radius: 12px;
+
+    /* backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); */
+
+    width: 100%;
+    max-width: 420px;
+    min-width: 300px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.25s ease;
+}
